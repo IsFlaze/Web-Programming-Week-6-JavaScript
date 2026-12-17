@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Ruang Praktik — JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="Ruang Praktik, beranda"><span class="brand-mark">r.</span><span>ruang<span class="brand-light">praktik</span></span></a>
+    <nav aria-label="Navigasi utama"><a href="#registrasi">Registrasi</a><a href="#wilayah">Kode pos</a><a href="#validasi">Validasi</a></nav>
+    <a class="top-action" href="#wilayah">Mulai latihan <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="beranda">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MODUL 03 · PEMROGRAMAN WEB</p>
+        <h1>JavaScript,<br><span>langsung praktik.</span></h1>
+        <p class="hero-intro">Eksplorasi interaksi web lewat latihan kecil yang terasa nyata. Isi form, temukan wilayah, dan lihat JavaScript bekerja.</p>
+        <a class="button button-dark" href="#registrasi">Jelajahi latihan <span aria-hidden="true">↓</span></a>
+        <div class="hero-note"><div class="avatar-stack"><span>✳</span><span>JS</span><span>01</span></div><span>4 latihan interaktif <b>·</b> satu halaman</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi abstrak kode JavaScript">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="sun"></div><div class="art-label label-top">INTERAKSI <span>●</span></div><div class="art-label label-bottom">DIBUAT DENGAN RASA INGIN TAHU</div>
+        <div class="code-card"><div class="code-head"><span></span><span></span><span></span><small>hello.js</small></div><pre><i>const</i> <b>ide</b> = <em>"kamu"</em>;
+
+<i>function</i> <b>mulai</b>() {
+  <strong>belajar</strong>(ide);
+  <span>return</span> <em>"seru!"</em>;
+}</pre><div class="code-footer"><span>●</span> semuanya dimulai dari sini <b>↗</b></div></div>
+        <div class="art-sticker">console<br><b>.log(✨)</b></div>
+      </div>
+    </section>
+
+    <section class="practice" id="registrasi">
+      <div class="section-heading"><div><p class="eyebrow">01 — FORM &amp; AUTOCOMPLETE</p><h2>Mulai dari sebuah nama.</h2></div><p>Rekomendasi muncul saat kamu mengetik. Pilih nama contoh, lalu lengkapi detail registrasinya.</p></div>
+      <div class="registration-grid">
+        <form id="registration-form" class="form-card" novalidate>
+          <div class="form-title"><span class="icon-box">✳</span><div><h3>Form registrasi</h3><p>Isi data kelasmu di sini</p></div><span class="step-tag">FORM 01</span></div>
+          <label for="student-name">Nama mahasiswa <span>*</span></label>
+          <div class="autocomplete-wrap"><input id="student-name" name="studentName" type="text" placeholder="Ketik nama, mis. Alya" autocomplete="off" aria-describedby="name-help" required><ul id="suggestions" class="suggestions" role="listbox" hidden></ul></div>
+          <small id="name-help" class="field-help">Coba ketik “A”, “D”, atau “R” untuk melihat saran.</small>
+          <div class="form-row"><div><label for="student-id">NIM <span>*</span></label><input id="student-id" name="studentId" type="text" inputmode="numeric" placeholder="Contoh: 240001" required></div><div><label for="course">Mata kuliah <span>*</span></label><select id="course" name="course" required><option value="">Pilih mata kuliah</option><option>Pemrograman Web</option><option>Interaksi Manusia dan Komputer</option><option>Basis Data</option><option>Struktur Data</option></select></div></div>
+          <label for="lecturer">Dosen pengampu <span>*</span></label><select id="lecturer" name="lecturer" required><option value="">Pilih dosen</option><option>Fajar Baskoro, S.Kom., M.T.</option><option>Prof. Ir. Supeno Djanali, M.Sc Ph.D</option></select>
+          <button class="button button-dark submit-button" type="submit">Daftarkan saya <span aria-hidden="true">→</span></button>
+          <p id="registration-message" class="form-message" aria-live="polite"></p>
+        </form>
+        <aside class="side-note"><div class="note-top"><span class="note-number">A.</span><span class="note-arrow">↗</span></div><div><p class="eyebrow">SEDIKIT INTERAKSI</p><h3>Ide bagus selalu punya awal.</h3><p>Autocomplete membantu mengisi nama dengan lebih cepat. Pilih salah satu saran untuk mencoba alur form ini.</p></div><div class="note-bottom"><span>input → rekomendasi → siap</span><span>✳</span></div></aside>
+      </div>
+    </section>
+
+    <section class="location-section" id="wilayah">
+      <div class="section-heading"><div><p class="eyebrow">02 — DATA WILAYAH &amp; DROPDOWN</p><h2>Kenali alamatnya.</h2></div><p>Pilih provinsi, kota, lalu kecamatan. Pilihan berikutnya menyesuaikan dengan wilayah sebelumnya.</p></div>
+      <div class="location-layout">
+        <div class="location-card"><div class="form-title"><span class="icon-box icon-lime">⌖</span><div><h3>Pencarian kode pos</h3><p>Data contoh wilayah Indonesia</p></div><span class="step-tag">LOKAL</span></div>
+          <div class="form-row"><div><label for="province">Provinsi</label><select id="province"><option value="">Pilih provinsi</option></select></div><div><label for="city">Kabupaten / kota</label><select id="city" disabled><option value="">Pilih kota</option></select></div></div>
+          <label for="district">Kecamatan</label><select id="district" disabled><option value="">Pilih kecamatan</option></select>
+          <div id="postal-result" class="postal-result" aria-live="polite"><span class="result-pin">⌖</span><div><b>Hasil wilayah tampil di sini</b><small>Pilih provinsi, kota, dan kecamatan.</small></div><span class="result-dots">···</span></div>
+        </div>
+        <aside class="location-aside"><div class="map-doodle"><span class="map-pin pin-a">●</span><span class="map-pin pin-b">●</span><span class="map-pin pin-c">●</span><div class="map-line"></div><div class="map-label">JELAJAHI<br>SEKITARMU</div></div><p class="eyebrow">03 — DROPDOWN DINAMIS</p><h3>Satu pilihan membuka pilihan berikutnya.</h3><p>Latihan ini memakai pola yang sama untuk menghubungkan provinsi, kabupaten/kota, dan kecamatan.</p><span class="location-foot">DATA DEMO · 12 KECAMATAN</span></aside>
+      </div>
+    </section>
+
+    <section class="validation-section" id="validasi">
+      <div class="validation-copy"><p class="eyebrow">04 — VALIDASI JAVASCRIPT</p><h2>Sebelum dikirim,<br><span>cek dulu semuanya.</span></h2><p>Validasi sederhana memberi umpan balik langsung saat data belum sesuai. Coba alamat email atau kata sandi di bawah.</p><div class="validation-rule"><span>✳</span><span>Minimal 8 karakter, ada huruf dan angka.</span></div></div>
+      <form id="validation-form" class="validation-card" novalidate><div class="form-title"><span class="icon-box icon-yellow">✓</span><div><h3>Demo validasi</h3><p>Pesan tampil tanpa reload halaman</p></div></div><label for="email">Alamat email</label><input id="email" type="email" placeholder="nama@email.com" required><label for="password">Kata sandi</label><input id="password" type="password" placeholder="Minimal 8 karakter" required><button class="button button-lime" type="submit">Periksa data <span aria-hidden="true">→</span></button><p id="validation-message" class="form-message" aria-live="polite"></p></form>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#beranda"><span class="brand-mark">r.</span><span>ruang<span class="brand-light">praktik</span></span></a><span>Latihan JavaScript · Belajar sambil mencoba.</span><a href="#beranda">Kembali ke atas ↑</a></footer>
+</body>
+</html>
